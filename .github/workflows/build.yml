@@ -5,6 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: unzip petverse.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -13,9 +14,12 @@ jobs:
         with:
           channel: stable
       - run: flutter create --platforms=android --project-name petverse .
+        working-directory: petverse
       - run: flutter pub get
+        working-directory: petverse
       - run: flutter build apk --release
+        working-directory: petverse
       - uses: actions/upload-artifact@v4
         with:
           name: petverse-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: petverse/build/app/outputs/flutter-apk/app-release.apk
